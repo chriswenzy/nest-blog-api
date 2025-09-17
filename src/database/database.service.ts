@@ -1,15 +1,17 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaClient } from '../../generated/prisma/index';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class DatabaseService extends PrismaClient {
-    constructor() {
+    constructor(config: ConfigService) {
         super({
             datasources: {
                 db: {
-                    url: 'postgresql://postgres:root@localhost:5433/blog_db'
+                    url: config.get('DATABASE_URL')
                 }
             }
         })
+
     }
 }
